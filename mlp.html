@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мої маленькі поні — фан-сайт</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --accent: #ff78b1;
+      --muted: #a8b3c1;
+    }
+    [data-theme="light"] {
+      --bg: #fff;
+      --card: #ffffff;
+      --accent: #ff78b1;
+      --muted: #6c757d;
+    }
+    body {
+      background: var(--bg);
+      color: var(--muted);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    .navbar, .card {
+      background: transparent;
+    }
+    .accent {
+      color: var(--accent);
+    }
+    .btn-accent {
+      background: linear-gradient(90deg, var(--accent), #ff9acb);
+      color: #111;
+      border: none;
+    }
+    .hero {
+      padding: 4rem 0;
+    }
+    .pony-card {
+      border-radius: 1rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+      padding: 1rem;
+    }
+    .gallery img {
+      border-radius: .75rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+    footer {
+      padding: 2rem 0;
+      color: var(--muted);
+    }
+    .form-control:focus {
+      box-shadow: 0 0 0 .2rem rgba(255,120,177,.12);
+      border-color: var(--accent);
+    }
+    .badge-accent {
+      background: var(--accent);
+      color: #111;
+    }
+    .chat-box {
+      max-height: 300px;
+      overflow: auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      padding: 1rem;
+      border-radius: .5rem;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+<nav class="navbar navbar-expand-lg navbar-dark px-3">
+  <a class="navbar-brand accent fw-bold" href="#">Мої маленькі поні</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="nav">
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <li class="nav-item"><a class="nav-link" href="#about">Про сайт</a></li>
+      <li class="nav-item"><a class="nav-link" href="#gallery">Галерея</a></li>
+      <li class="nav-item"><a class="nav-link" href="#characters">Персонажі</a></li>
+      <li class="nav-item"><a class="nav-link" href="#contact">Відгуки</a></li>
+    </ul>
+    <div class="d-flex align-items-center">
+      <button id="themeToggle" class="btn btn-sm btn-outline-light me-2" title="Темна/світла тема">Тема</button>
+      <button class="btn btn-sm btn-accent" data-bs-toggle="modal" data-bs-target="#registerModal">Реєстрація</button>
+    </div>
+  </div>
+</nav>
+
+<header class="container hero text-center text-lg-start">
+  <div class="row align-items-center">
+    <div class="col-lg-7">
+      <h1 class="display-5 fw-bold accent">Ласкаво просимо у світ поні</h1>
+      <p class="lead">Фан-сайт, галерея та майданчик для відгуків про улюблених персонажів.</p>
+      <p>Оберіть розділ, щоб дізнатися більше, або зареєструйтесь, щоб лишити відгук.</p>
+      <div class="mt-3">
+        <a class="btn btn-accent btn-lg me-2" href="#gallery">Галерея</a>
+        <a class="btn btn-outline-light btn-lg" href="#characters">Персонажі</a>
+      </div>
+    </div>
+    <div class="col-lg-5 text-center mt-4 mt-lg-0">
+      <img src="images/banner.png" alt="поні банер" class="img-fluid rounded-3 shadow-sm">
+    </div>
+  </div>
+</header>
+
+<main class="container my-5">
+  <section id="about" class="mb-5">
+    <div class="row">
+      <div class="col-lg-8">
+        <h2 class="accent">Про сайт</h2>
+        <p>Це навчальний приклад сайту, виконаний на Bootstrap. Тут ви знайдете галерею, профілі персонажів, чат та систему відгуків.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallery mb-5">
+    <h3 class="accent mb-3">Галерея</h3>
+    <div class="row g-3">
+      <!-- для кожного поні -->
+      <div class="col-6 col-md-4 col-lg-3">
+        <img src="images/twilight.png" class="img-fluid" data-bs-toggle="modal" data-bs-target="#imageModal" data-src="images/twilight.png" alt="Twilight Sparkle">
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <img src="images/rainbow.png" class="img-fluid" data-bs-toggle="modal" data-bs-target="#imageModal" data-src="images/rainbow.png" alt="Rainbow Dash">
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <img src="images/pinkie.png" class="img-fluid" data-bs-toggle="modal" data-bs-target="#imageModal" data-src="images/pinkie.png" alt="Pinkie Pie">
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <img src="images/applejack.png" class="img-fluid" data-bs-toggle="modal" data-bs-target="#imageModal" data-src="images/applejack.png" alt="Applejack">
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <img src="images/rarity.png" class="img-fluid" data-bs-toggle="modal" data-bs-target="#imageModal" data-src="images/rarity.png" alt="Rarity">
+      </div>
+      <div class="col-6 col-md-4 col-lg-3">
+        <img src="images/fluttershy.png" class="img-fluid" data-bs-toggle="modal" data-bs-target="#imageModal" data-src="images/fluttershy.png" alt="Fluttershy">
+      </div>
+    </div>
+  </section>
+
+  <section id="characters" class="mb-5">
+    <h3 class="accent mb-3">Персонажі</h3>
+    <div class="row g-3">
+      <!-- Twilight Sparkle -->
+      <div class="col-md-6 col-lg-4">
+        <div class="pony-card p-3">
+          <div class="d-flex align-items-center">
+            <img src="images/twilight.png" class="rounded-circle me-3" style="width: 90px; height: 90px;">
+            <div>
+              <h5 class="mb-0">Twilight Sparkle</h5>
+              <small class="text-muted">Мудра та допитлива</small>
+            </div>
+            <div class="ms-auto">
+              <span class="badge badge-accent">⭐ 4.8</span>
+            </div>
+          </div>
+          <p class="mt-3 small">Короткий опис: дружина науки та магії. Любить читати і допомагати друзям.</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-light btn-view" data-name="Twilight Sparkle">Детальніше</button>
+            <button class="btn btn-sm btn-accent ms-auto" onclick="like('Twilight Sparkle')">❤ Вподобати</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rainbow Dash -->
+      <div class="col-md-6 col-lg-4">
+        <div class="pony-card p-3">
+          <div class="d-flex align-items-center">
+            <img src="images/rainbow.png" class="rounded-circle me-3" style="width: 90px; height: 90px;">
+            <div>
+              <h5 class="mb-0">Rainbow Dash</h5>
+              <small class="text-muted">Смілива та швидка</small>
+            </div>
+            <div class="ms-auto">
+              <span class="badge badge-accent">⭐ 4.7</span>
+            </div>
+          </div>
+          <p class="mt-3 small">Енергійна гонщиця хмар — завжди готова допомогти.</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-light btn-view" data-name="Rainbow Dash">Детальніше</button>
+            <button class="btn btn-sm btn-accent ms-auto" onclick="like('Rainbow Dash')">❤ Вподобати</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pinkie Pie -->
+      <div class="col-md-6 col-lg-4">
+        <div class="pony-card p-3">
+          <div class="d-flex align-items-center">
+            <img src="images/pinkie.png" class="rounded-circle me-3" style="width: 90px; height: 90px;">
+            <div>
+              <h5 class="mb-0">Pinkie Pie</h5>
+              <small class="text-muted">Весела та божевільна</small>
+            </div>
+            <div class="ms-auto">
+              <span class="badge badge-accent">⭐ 4.9</span>
+            </div>
+          </div>
+          <p class="mt-3 small">Королева вечірок — любить сюрпризи й торти.</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-light btn-view" data-name="Pinkie Pie">Детальніше</button>
+            <button class="btn btn-sm btn-accent ms-auto" onclick="like('Pinkie Pie')">❤ Вподобати</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Applejack -->
+      <div class="col-md-6 col-lg-4">
+        <div class="pony-card p-3">
+          <div class="d-flex align-items-center">
+            <img src="images/applejack.png" class="rounded-circle me-3" style="width: 90px; height: 90px;">
+            <div>
+              <h5 class="mb-0">Applejack</h5>
+              <small class="text-muted">Практична та чесна</small>
+            </div>
+            <div class="ms-auto">
+              <span class="badge badge-accent">⭐ 4.6</span>
+            </div>
+          </div>
+          <p class="mt-3 small">Вона працює в саду, завжди відкрита і чесна.</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-light btn-view" data-name="Applejack">Детальніше</button>
+            <button class="btn btn-sm btn-accent ms-auto" onclick="like('Applejack')">❤ Вподобати</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rarity -->
+      <div class="col-md-6 col-lg-4">
+        <div class="pony-card p-3">
+          <div class="d-flex align-items-center">
+            <img src="images/rarity.png" class="rounded-circle me-3" style="width: 90px; height: 90px;">
+            <div>
+              <h5 class="mb-0">Rarity</h5>
+              <small class="text-muted">Стильна та креативна</small>
+            </div>
+            <div class="ms-auto">
+              <span class="badge badge-accent">⭐ 4.7</span>
+            </div>
+          </div>
+          <p class="mt-3 small">Завжди модна, любить дизайн та помічати красу навколо.</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-light btn-view" data-name="Rarity">Детальніше</button>
+            <button class="btn btn-sm btn-accent ms-auto" onclick="like('Rarity')">❤ Вподобати</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fluttershy -->
+      <div class="col-md-6 col-lg-4">
+        <div class="pony-card p-3">
+          <div class="d-flex align-items-center">
+            <img src="images/fluttershy.png" class="rounded-circle me-3" style="width: 90px; height: 90px;">
+            <div>
+              <h5 class="mb-0">Fluttershy</h5>
+              <small class="text-muted">Тиха та лагідна</small>
+            </div>
+            <div class="ms-auto">
+              <span class="badge badge-accent">⭐ 4.5</span>
+            </div>
+          </div>
+          <p class="mt-3 small">Любить природу та тварин, дуже доброзичлива.</p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-light btn-view" data-name="Fluttershy">Детальніше</button>
+            <button class="btn btn-sm btn-accent ms-auto" onclick="like('Fluttershy')">❤ Вподобати</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="mb-5">
+    <h3 class="accent mb-3">Відгуки</h3>
+    <div class="row">
+      <div class="col-lg-6">
+        <form id="reviewForm">
+          <div class="mb-3">
+            <label class="form-label">Ім'я</label>
+            <input required class="form-control" id="rname" placeholder="Ваш нік">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Відгук</label>
+            <textarea required class="form-control" id="rtext" rows="3" placeholder="Напишіть щось приємне про поні..."></textarea>
+          </div>
+          <div class="mb-3 d-flex gap-2">
+            <button class="btn btn-accent" type="submit">Залишити відгук</button>
+            <button class="btn btn-outline-light" type="button" id="clearReviews">Очистити відгуки</button>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-6">
+        <div id="reviewsList" class="list-group"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-5">
+    <h3 class="accent mb-3">Чат (локальний)</h3>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="chat-box" id="chatBox"></div>
+        <div class="input-group mt-2">
+          <input id="chatInput" type="text" class="form-control" placeholder="Напишіть повідомлення...">
+          <button id="sendChat" class="btn btn-accent">Відправити</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="container text-center">
+  <small>Це навчальний фан-сайт. Зображення — ваші PNG. © 2025</small>
+</footer>
+
+<!-- Image modal -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-body p-0">
+        <img id="modalImg" src="" alt="" class="img-fluid rounded-3">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Register Modal -->
+<div class="modal fade" id="registerModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Реєстрація</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="regForm">
+          <div class="mb-3"><label class="form-label">Нік</label><input required id="nick" class="form-control"></div>
+          <div class="mb-3"><label class="form-label">Пошта</label><input required id="email" type="email" class="form-control"></div>
+          <div class="mb-3"><label class="form-label">Пароль</label><input required id="pass" type="password" class="form-control"></div>
+          <div class="d-flex gap-2 justify-content-end">
+            <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Скасувати</button>
+            <button class="btn btn-accent" type="submit">Зареєструватись</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Theme toggle
+  const body = document.body;
+  const themeToggle = document.getElementById('themeToggle');
+  function setTheme(t) {
+    body.setAttribute('data-theme', t);
+    localStorage.setItem('theme', t);
+  }
+  themeToggle.addEventListener('click', () => {
+    setTheme(body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  setTheme(savedTheme);
+
+  // Image modal
+  const imageModal = document.getElementById('imageModal');
+  imageModal.addEventListener('show.bs.modal', e => {
+    const img = e.relatedTarget;
+    const src = img.getAttribute('data-src');
+    document.getElementById('modalImg').src = src;
+  });
+
+  // Reviews
+  const reviewForm = document.getElementById('reviewForm');
+  const reviewsList = document.getElementById('reviewsList');
+  function loadReviews() {
+    const reviews = JSON.parse(localStorage.getItem('pony_reviews') || '[]');
+    reviewsList.innerHTML = reviews.map(r =>
+      `<div class="list-group-item bg-transparent">
+        <div class="fw-bold">${escapeHtml(r.name)}</div>
+        <div class="small text-muted">${escapeHtml(r.time)}</div>
+        <div class="mt-2">${escapeHtml(r.text)}</div>
+      </div>`
+    ).join('');
+  }
+  reviewForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('rname').value.trim();
+    const text = document.getElementById('rtext').value.trim();
+    if (!name || !text) return;
+    const reviews = JSON.parse(localStorage.getItem('pony_reviews') || '[]');
+    reviews.unshift({ name, text, time: new Date().toLocaleString() });
+    localStorage.setItem('pony_reviews', JSON.stringify(reviews));
+    reviewForm.reset();
+    loadReviews();
+  });
+  document.getElementById('clearReviews').addEventListener('click', () => {
+    if (confirm('Видалити всі відгуки?')) {
+      localStorage.removeItem('pony_reviews');
+      loadReviews();
+    }
+  });
+  loadReviews();
+
+  // Chat
+  const chatBox = document.getElementById('chatBox');
+  const chatInput = document.getElementById('chatInput');
+  const sendChat = document.getElementById('sendChat');
+  function renderChat() {
+    const messages = JSON.parse(localStorage.getItem('pony_chat') || '[]');
+    chatBox.innerHTML = messages.map(m =>
+      `<div class="mb-2">
+         <small class="text-muted">${escapeHtml(m.time)}</small>
+         <div class="p-2 rounded-2 bg-white bg-opacity-5 mt-1">${escapeHtml(m.text)}</div>
+       </div>`
+    ).join('');
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+  sendChat.addEventListener('click', sendMessage);
+  chatInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+  });
+  function sendMessage() {
+    const txt = chatInput.value.trim();
+    if (!txt) return;
+    const messages = JSON.parse(localStorage.getItem('pony_chat') || '[]');
+    messages.push({ text: txt, time: new Date().toLocaleTimeString() });
+    localStorage.setItem('pony_chat', JSON.stringify(messages));
+    chatInput.value = '';
+    renderChat();
+  }
+  renderChat();
+
+  // View button
+  document.querySelectorAll('.btn-view').forEach(b =>
+    b.addEventListener('click', e => {
+      const name = e.currentTarget.getAttribute('data-name');
+      alert(name + " — короткий фан-опис тут.");
+    })
+  );
+
+  // Like
+  function like(name) {
+    const key = 'likes_' + name.replace(/\s+/g, '_');
+    const val = Number(localStorage.getItem(key) || 0) + 1;
+    localStorage.setItem(key, val);
+    alert('Ви вподобали ' + name + '! Вподобань: ' + val);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // Registration form
+  const regForm = document.getElementById('regForm');
+  regForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const nick = document.getElementById('nick').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const pass = document.getElementById('pass').value;
+    const users = JSON.parse(localStorage.getItem('pony_users') || '[]');
+    if (users.find(u => u.email === email)) {
+      alert('Користувач з такою поштою вже існує');
+      return;
+    }
+    users.push({ nick, email, pass, joined: new Date().toLocaleDateString() });
+    localStorage.setItem('pony_users', JSON.stringify(users));
+    alert('Реєстрація пройшла успішно!');
+    const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+    modal.hide();
+    regForm.reset();
+  });
+</script>
+</body>
+</html>
